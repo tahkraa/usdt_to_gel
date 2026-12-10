@@ -85,11 +85,11 @@ DATABASE_URL=postgres://exchange:YOUR_PASSWORD@localhost:5432/exchange_test npm 
 BASE_URL=http://192.168.1.20:3000 DEMO_KEY=local-demo-key-change-me CLIENT_ID=laptop-1 node scripts/chaos-monkey.mjs
 ```
 
-Скрипт выдаёт JSON PASS/FAIL и проверяет параллельные повторы создания, AML-отказ/рассмотрение/тайм-аут и отображение заявок на панели. На iOS/Android дополнительно вручную проверьте обе страницы в Safari/Chrome: скрипт не выполняет визуальный тест браузера. Результаты с каждого устройства внесите в `docs/TEST_REPORT.md`.
+Скрипт выдаёт JSON PASS/FAIL и проверяет параллельные повторы создания, AML-отказ/рассмотрение/тайм-аут и отображение заявок на панели. На iOS/Android дополнительно вручную проверьте обе страницы в Safari/Chrome: скрипт не выполняет визуальный тест браузера. Результаты с каждого устройства внесите в `TEST_REPORT.md`.
 
 ## Mind map
 
-Откройте https://app.diagrams.net/ → Device → File → Open From → Device → `project-mindmap.drawio`. Внизу 12 вкладок: общая карта и отдельные деревья. Редактируются все узлы и связи. Текстовый вариант — docs/MINDMAP.md, структурированные данные — docs/mindmap-source.json.
+Откройте https://app.diagrams.net/ → Device → File → Open From → Device → `project-mindmap.drawio`. Внизу 12 вкладок: общая карта и отдельные деревья. Редактируются все узлы и связи. Текстовый вариант — preparations/MINDMAP.md, структурированные данные — ../docs/mindmap-source.json.
 
 ## Если не запускается
 

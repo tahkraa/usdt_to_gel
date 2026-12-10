@@ -10,7 +10,7 @@
 docker compose up --build
 ```
 
-Откройте http://localhost:3000 и панель заявок на http://localhost:3001. Ключ панели: `local-demo-key-change-me`. Создайте заявку с результатом AML «Одобрение», добавьте два входящих события на 80 и 20 USDT. Ожидаемая выплата: **257,78 GEL**. Подробности, запуск без Docker и проверки исключений — [docs/RUN.md](docs/RUN.md).
+Откройте http://localhost:3000 и панель заявок на http://localhost:3001. Ключ панели: `local-demo-key-change-me`. Создайте заявку с результатом AML «Одобрение», добавьте два входящих события на 80 и 20 USDT. Ожидаемая выплата: **257,78 GEL**. Подробности, запуск без Docker и проверки исключений — [RUN.md](md%20files/RUN.md).
 
 ## Стек и состав
 
@@ -25,11 +25,12 @@ docker compose up --build
 |---|---|
 | [SUMMARY.md](SUMMARY.md) | Краткое описание проекта для быстрого ознакомления |
 | [project-mindmap.drawio](project-mindmap.drawio) | 12 редактируемых вкладок: весь проект и отдельные деревья |
-| [docs/MINDMAP.md](docs/MINDMAP.md) | Текстовое представление дерева |
-| [docs/LOGIC.md](docs/LOGIC.md) | Алгоритмы, нормальные/нештатные случаи, границы реализации |
-| [docs/RUN.md](docs/RUN.md) | Короткая инструкция запуска и проверки |
-| [docs/API.md](docs/API.md) | API приложения и контракт эмулятора |
-| [docs/VERIFICATION.md](docs/VERIFICATION.md) | Что фактически проверено |
+| [MINDMAP.md](md%20files/preparations/MINDMAP.md) | Текстовое представление дерева |
+| [LOGIC.md](md%20files/LOGIC.md) | Алгоритмы, нормальные/нештатные случаи, границы реализации |
+| [RUN.md](md%20files/RUN.md) | Короткая инструкция запуска и проверки |
+| [TEST_REPORT.md](md%20files/TEST_REPORT.md) | Сценарии, результаты и ограничения тестирования |
+| [API.md](md%20files/preparations/API.md) | API приложения и контракт эмулятора |
+| [VERIFICATION.md](md%20files/preparations/VERIFICATION.md) | Что фактически проверено |
 
 Mind map редактируется бесплатно в [diagrams.net](https://app.diagrams.net/): File → Open From → Device. Регистрация не нужна; схема остаётся переносимым файлом. [Официальное описание редактора](https://www.drawio.com/docs/manual/new-diagram/).
 
@@ -131,4 +132,4 @@ PostgreSQL хранит **два JSONB-документа** в таблице de
 
 `npm run build`, `npm test`, `npm run test:integration` (последняя команда требует отдельную PostgreSQL БД). Интеграционные тесты включают потерянный ответ выплаты, дубли, ошибочный отправитель, недоплату, отказ и перезапуск приложения.
 
-Фактические результаты и границы проверки записаны в [docs/VERIFICATION.md](docs/VERIFICATION.md). Docker-конфигурация поставляется для воспроизводимого запуска; отдельно отмечено, если контейнерная сборка не выполнялась в среде подготовки.
+Фактические результаты и границы проверки записаны в [VERIFICATION.md](md%20files/preparations/VERIFICATION.md). Docker-конфигурация поставляется для воспроизводимого запуска; отдельно отмечено, если контейнерная сборка не выполнялась в среде подготовки.
