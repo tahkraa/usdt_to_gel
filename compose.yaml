@@ -1,0 +1,30 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: exchange
+      POSTGRES_USER: exchange
+      POSTGRES_PASSWORD: exchange
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U exchange -d exchange"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+      - "3001:3001"
+    environment:
+      DATABASE_URL: postgres://exchange:exchange@db:5432/exchange
+      HOST: 0.0.0.0
+      DEMO_PORT: 3001
+      DEMO_KEY: local-demo-key-change-me
+      WEBHOOK_SECRET: local-webhook-secret-change-me
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  pgdata:

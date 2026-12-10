@@ -1,0 +1,10 @@
+import type {quote} from './money.js';
+export type Quote=ReturnType<typeof quote>;
+export type AmlScenario='approve'|'reject'|'review'|'unknown'|'temporary_failure'|'no_callback'|'never'|'late'|'duplicate'|'lost_response';
+export type PayScenario='success'|'reject'|'lost_response'|'never'|'duplicate'|'no_callback';
+export type Task={id:string;kind:'aml'|'payout';orderId:string;next:number;attempts:number;lease:number;lastError?:string};
+export type Transfer={key:string;txid:string;index:number;network:string;contract:string;from:string;to:string;units:string;blockTime:number;confirmed:boolean;success:boolean;seenAt:number;reason?:string};
+export type Order={id:string;tokenHash:string;requestHash:string;idem:string;createdAt:number;sender:string;recipient:string;quote:Quote;status:string;reviewReason?:string;aml:{key:string;state:string;decision:string;deadline:number;report?:any;policy:string};amlScenario:AmlScenario;payScenario:PayScenario;address?:string;payFrom?:number;payUntil?:number;received:string;reserve:'NONE'|'HELD'|'RELEASED'|'SPENT';payout?:{key:string;state:string;createdAt:number;providerId?:string};events:{at:number;message:string}[]};
+export type State={orders:Record<string,Order>;tasks:Record<string,Task>;transfers:Record<string,Transfer>;addresses:{address:string;orderId?:string}[];balance:number;spent:number;chainCursor:number;chainHealthy:boolean;lastChainSync:number};
+export type ProviderJob={key:string;kind:'aml'|'payout';payload:any;hash:string;scenario:string;createdAt:number;readyAt:number;status:string;report?:any;callbackSent:boolean;callbackAttempts:number;lost:boolean};
+export type ProviderState={jobs:Record<string,ProviderJob>;failures:Record<string,number>;chain:Transfer[];chainDown:boolean};
